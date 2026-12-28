@@ -247,53 +247,12 @@ function Invitation({data, musicState}) {
   </main>;
 }
 
-const fields = [
-  ['nombre1','Primer nombre','text',true], ['nombre2','Segundo nombre','text',true],
-  ['iniciales','Iniciales','text',true], ['fecha','Fecha y hora','datetime-local',true],
-  ['ciudad','Ciudad','text',true], ['salon','Salón','text',true], ['direccion','Dirección','text',true],
-  ['vestimenta','Vestimenta','text',true], ['limite','Fecha límite de confirmación','date',true],
-  ['maps','Enlace de Google Maps','url'], ['fotoPrincipal','Ruta o URL de foto principal','text'],
-  ['galeria','Fotos de galería, una ruta por línea','textarea'], ['regalos','Mensaje de regalos','textarea'],
-  ['titular','Titular bancario','text'], ['alias','Alias bancario','text'],
-  ['cancionTitulo','Título de la canción','text'], ['cancionArtista','Artista de la canción','text'],
-  ['cancionAudio','URL o ruta de audio MP3/OGG/WAV/M4A/MP4 (ej. /audio/cancion.mp3)','url']
-];
-
-function Editor({data, onSave, onClose, onReopen}) {
-  function save(event) {
-    event.preventDefault();
-    const values = Object.fromEntries(new FormData(event.currentTarget));
-    values.galeria = values.galeria.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-    onSave({...data, ...values});
-  }
-  function exportResponses() {
-    const content = JSON.stringify({confirmaciones:read('wedding-preview-rsvp',[]), canciones:read('wedding-preview-music',[])}, null, 2);
-    const url = URL.createObjectURL(new Blob([content], {type:'application/json'}));
-    const a = document.createElement('a'); a.href = url; a.download = 'respuestas-prueba.json'; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-  return <Modal title="Personalizar invitación" onClose={onClose}>
-    <form className="form" onSubmit={save}>
-      <h2>Personalizar invitación</h2><p>Probá cambios en esta vista previa.</p>
-      {fields.map(([name,label,type,required]) => <label key={name}>{label}
-        {type === 'textarea' ? <textarea name={name} rows="3" defaultValue={name === 'galeria' ? (data.galeria || []).join('\n') : data[name]}/> :
-          <input name={name} type={type} required={required} defaultValue={data[name] || ''}/>}
-      </label>)}
-      <label>Estilo de color<select name="tema" defaultValue={data.tema || 'oliva'}><option value="oliva">Verde oliva</option><option value="vino">Bordó</option><option value="azul">Azul noche</option></select></label>
-      <div className="actions"><button className="button">Aplicar cambios</button><button type="button" className="button secondary" onClick={onClose}>Cerrar</button></div>
-      <button type="button" className="text-button" onClick={onReopen}>Volver a ver el sobre</button>
-      <button type="button" className="text-button" onClick={exportResponses}>Exportar respuestas de prueba</button>
-    </form>
-  </Modal>;
-}
-
 function App() {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [audioError, setAudioError] = useState(false);
-  const [data, setData] = useState(() => {
-    const saved = read('wedding-preview-config', {});
-    const initial = {...INVITACION, ...saved};
+  const [data] = useState(() => {
+    const initial = {...INVITACION};
     if (!initial.fotoPrincipal) initial.fotoPrincipal = INVITACION.fotoPrincipal;
     // Older preview settings can contain an empty gallery; keep the project photos as its default.
     if ((!Array.isArray(initial.galeria) || !initial.galeria.some(Boolean)) && INVITACION.galeria.length) {
@@ -314,7 +273,6 @@ function App() {
     return initial;
   });
   const [opened, setOpened] = useState(false);
-  const [editing, setEditing] = useState(false);
   useEffect(() => {
     if (!opened || !data.cancionAudio) return;
     const audio = audioRef.current;
@@ -326,9 +284,6 @@ function App() {
     document.body.dataset.theme = data.tema || 'oliva';
     document.body.dataset.hasMusic = data.cancionAudio ? 'true' : 'false';
   }, [data.tema, data.cancionAudio]);
-  function save(next) {
-    setData(next); write('wedding-preview-config', next); setEditing(false);
-  }
   function startMusic() {
     const audio = audioRef.current;
     if (!audio || !data.cancionAudio) return;
@@ -338,8 +293,6 @@ function App() {
   return <>
     <audio ref={audioRef} src={data.cancionAudio || undefined} preload="metadata" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} onError={() => {setPlaying(false); setAudioError(true);}}/>
     {opened ? <Invitation data={data} musicState={{audioRef, playing, setPlaying, error:audioError, setError:setAudioError}}/> : <Envelope data={data} onStartMusic={startMusic} onOpen={() => {setOpened(true); window.scrollTo(0,0);}}/>}
-    <button className="edit" onClick={() => setEditing(true)}>✎ Personalizar muestra</button>
-    {editing && <Editor data={data} onSave={save} onClose={() => setEditing(false)} onReopen={() => {setEditing(false); setOpened(false); window.scrollTo(0,0);}}/>}
   </>;
 }
 
