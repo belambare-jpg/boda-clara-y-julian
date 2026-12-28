@@ -171,6 +171,13 @@ function Invitation({data, musicState}) {
       <div className="portrait-frame"><img src={data.fotoPrincipal || venue} alt={data.fotoPrincipal ? 'Foto principal de la pareja' : 'Ilustración decorativa de muestra'}/></div>
       <p className="cover-date">{shortDate(date)}</p><p className="eyebrow city">{data.ciudad}</p>
     </section>
+    <section className="love-note-wrap" aria-label="Unas palabras para nuestros invitados">
+      <div className="love-note">
+        <p>Nuestra historia de amor sigue creciendo y estamos por vivir uno de los momentos más especiales.</p>
+        <p>Queremos vivirlo junto a las personas que forman parte de nuestra historia.</p>
+        <p>Los esperamos para brindar, emocionarnos y guardar juntos este recuerdo para toda la vida.</p>
+      </div>
+    </section>
     <Gallery photos={data.galeria}/>
     <section id="celebracion" className="section light">
       <p className="eyebrow">Nos encontramos</p><h2>La Celebración</h2>
