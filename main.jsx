@@ -273,7 +273,15 @@ function Editor({data, onSave, onClose, onReopen}) {
 }
 
 function App() {
-  const [data, setData] = useState(() => ({...INVITACION, ...read('wedding-preview-config', {})}));
+  const [data, setData] = useState(() => {
+    const saved = read('wedding-preview-config', {});
+    const initial = {...INVITACION, ...saved};
+    // Older preview settings can contain an empty gallery; keep the project photos as its default.
+    if ((!Array.isArray(initial.galeria) || !initial.galeria.some(Boolean)) && INVITACION.galeria.length) {
+      initial.galeria = INVITACION.galeria;
+    }
+    return initial;
+  });
   const [opened, setOpened] = useState(false);
   const [editing, setEditing] = useState(false);
   useEffect(() => {
