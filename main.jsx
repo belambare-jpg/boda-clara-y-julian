@@ -39,19 +39,20 @@ function Modal({title, onClose, children, className = ''}) {
   </dialog>;
 }
 
-function Envelope({data, onOpen}) {
+function Envelope({data, onOpen, onStartMusic}) {
   const [opening, setOpening] = useState(false);
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
   function open() {
     if (opening) return;
     setOpening(true);
+    onStartMusic();
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     timer.current = setTimeout(onOpen, reduced ? 0 : 1250);
   }
   return <div className={'opening' + (opening ? ' opening-active' : '')}>
     <p className="eyebrow">Invitación digital</p>
-    <button className="envelope" onClick={open} aria-label="Abrir invitación">
+    <button className="envelope" onClick={open} aria-label="Quitar el sello y abrir la invitación">
       <span className="envelope-letter"><small>Save the date</small>
         <span id="letterNames">{data.nombre1} &amp; {data.nombre2}</span>
         <small>{shortDate(new Date(data.fecha))}</small>
@@ -81,10 +82,7 @@ function Countdown({fecha}) {
   </section>;
 }
 
-function FloatingMusicPlayer({title, artist, src}) {
-  const audioRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
-  const [error, setError] = useState(false);
+function FloatingMusicPlayer({title, artist, src, audioRef, playing, setPlaying, error, setError}) {
   if (!src) return null;
   async function togglePlayback() {
     const audio = audioRef.current;
@@ -98,7 +96,6 @@ function FloatingMusicPlayer({title, artist, src}) {
     }
   }
   return <div className="floating-music" role="group" aria-label="Reproductor de música">
-    <audio ref={audioRef} src={src} preload="none" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)}/>
     <span className="music-chevron" aria-hidden="true">›</span>
     <span className="music-label">NUESTRA CANCIÓN</span>
     <button className="music-toggle" type="button" onClick={togglePlayback} aria-label={playing ? 'Pausar canción' : 'Reproducir canción'} title={playing ? 'Pausar' : 'Reproducir'}>
@@ -151,7 +148,7 @@ function Gallery({photos}) {
   </section>;
 }
 
-function Invitation({data}) {
+function Invitation({data, musicState}) {
   const date = new Date(data.fecha);
   const names = data.nombre1 + ' & ' + data.nombre2;
   const [giftFeedback, setGiftFeedback] = useState('');
@@ -161,13 +158,13 @@ function Invitation({data}) {
   }
   return <main>
     <section className="cover text-center">
-      <div className="monogram">{data.iniciales.replaceAll(' ', '')}</div>
       <p className="eyebrow">Nuestro casamiento</p>
-      <h1 className="names"><span>{data.nombre1} &amp;</span><span>{data.nombre2}</span></h1>
-      <div className="arch"><img src={data.fotoPrincipal || venue} alt={data.fotoPrincipal ? 'Foto principal de la pareja' : 'Ilustración decorativa de muestra'}/></div>
+      <h1 className="names">{data.nombre1} &amp; {data.nombre2}</h1>
+      <div className="portrait-frame"><img src={data.fotoPrincipal || venue} alt={data.fotoPrincipal ? 'Foto principal de la pareja' : 'Ilustración decorativa de muestra'}/></div>
       <p className="cover-date">{shortDate(date)}</p><p className="eyebrow city">{data.ciudad}</p>
       <a className="scroll-link" href="#celebracion" aria-label="Ir a la celebración">↓</a>
     </section>
+    <Gallery photos={data.galeria}/>
     <section id="celebracion" className="section light">
       <p className="eyebrow">Nos encontramos</p><h2>La Celebración</h2>
       <div className="card"><div className="icon">⌖</div><h3>{data.salon}</h3>
@@ -178,16 +175,12 @@ function Invitation({data}) {
       </div>
     </section>
     <Countdown fecha={data.fecha}/>
-    <section className="section olive">
-      <p className="eyebrow">Código de vestimenta</p><h2>Dress Code</h2>
-      <div className="divider">✧</div><p className="italic">{data.vestimenta}</p>
-      <div className="space"/>
-      <p className="eyebrow">La pista de baile</p><h2>{data.cancionTitulo || 'Nuestra canción'}</h2>
-      {data.cancionArtista && <p className="song-artist">{data.cancionArtista}</p>}
-      {data.cancionAudio ? <p className="song-placeholder">La canción queda disponible en el reproductor flotante.</p> :
-        <p className="song-placeholder">Configurá el audio desde “Personalizar muestra”.</p>}
-      <div className="space"/>
-      <h2>Música para la Fiesta</h2>
+    <section className="section olive dress-code">
+      <p className="eyebrow">Código de vestimenta</p><h2>Elegante</h2>
+      <div className="divider">✧</div>
+    </section>
+    <section className="section light">
+      <p className="eyebrow">La pista de baile</p><h2>Música para la fiesta</h2>
       <p>¿Qué canción te gustaría bailar con nosotros?</p><ResponseForm kind="music"/>
     </section>
     <section className="section light">
@@ -198,14 +191,13 @@ function Invitation({data}) {
         <p role="status">{giftFeedback}</p>
       </div>
     </section>
-    <Gallery photos={data.galeria}/>
     <section className="section light">
       <p className="eyebrow">Te esperamos</p><h2>Confirmar Presencia</h2>
       <p>Por favor confirmá antes del {format(new Date(data.limite+'T12:00:00'), {day:'numeric',month:'long',year:'numeric'})}</p>
       <ResponseForm kind="rsvp"/>
     </section>
     <footer className="olive"><div className="names">{names}</div><p>{shortDate(date)} · {data.ciudad}</p><div className="divider">✧</div></footer>
-    <FloatingMusicPlayer title={data.cancionTitulo} artist={data.cancionArtista} src={data.cancionAudio}/>
+    <FloatingMusicPlayer title={data.cancionTitulo} artist={data.cancionArtista} src={data.cancionAudio} {...musicState}/>
   </main>;
 }
 
@@ -250,6 +242,9 @@ function Editor({data, onSave, onClose, onReopen}) {
 }
 
 function App() {
+  const audioRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [audioError, setAudioError] = useState(false);
   const [data, setData] = useState(() => {
     const saved = read('wedding-preview-config', {});
     const initial = {...INVITACION, ...saved};
@@ -260,6 +255,11 @@ function App() {
     // Old preview settings can retain an empty or YouTube-only audio URL;
     // use the project's bundled audio in those cases.
     if (!initial.cancionAudio || /(?:youtube\.com|youtu\.be)/i.test(initial.cancionAudio)) {
+      initial.cancionAudio = INVITACION.cancionAudio;
+      initial.cancionTitulo = INVITACION.cancionTitulo;
+      initial.cancionArtista = INVITACION.cancionArtista;
+    }
+    if (/camilo-favorito\.mp4/i.test(initial.cancionAudio || '')) {
       initial.cancionAudio = INVITACION.cancionAudio;
       initial.cancionTitulo = INVITACION.cancionTitulo;
       initial.cancionArtista = INVITACION.cancionArtista;
@@ -275,8 +275,15 @@ function App() {
   function save(next) {
     setData(next); write('wedding-preview-config', next); setEditing(false);
   }
+  function startMusic() {
+    const audio = audioRef.current;
+    if (!audio || !data.cancionAudio) return;
+    audio.play().then(() => { setPlaying(true); setAudioError(false); })
+      .catch(() => { setPlaying(false); setAudioError(true); });
+  }
   return <>
-    {opened ? <Invitation data={data}/> : <Envelope data={data} onOpen={() => {setOpened(true); window.scrollTo(0,0);}}/>}
+    <audio ref={audioRef} src={data.cancionAudio || undefined} preload="auto" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)}/>
+    {opened ? <Invitation data={data} musicState={{audioRef, playing, setPlaying, error:audioError, setError:setAudioError}}/> : <Envelope data={data} onStartMusic={startMusic} onOpen={() => {setOpened(true); window.scrollTo(0,0);}}/>}
     <button className="edit" onClick={() => setEditing(true)}>✎ Personalizar muestra</button>
     {editing && <Editor data={data} onSave={save} onClose={() => setEditing(false)} onReopen={() => {setEditing(false); setOpened(false); window.scrollTo(0,0);}}/>}
   </>;

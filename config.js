@@ -9,8 +9,8 @@ export const INVITACION = {
     '/fotos/galeria-4.jpg',
     '/fotos/galeria-5.jpg'
   ],
-  vestimenta: 'Formal elegante', limite: '2027-11-01',
+  vestimenta: 'Elegante', limite: '2027-11-01',
   regalos: 'Tu presencia es nuestro mejor regalo. Si deseás hacernos un obsequio, pronto compartiremos los datos.',
   titular: '', alias: '',
-  cancionTitulo: 'Favorito', cancionArtista: 'Camilo', cancionAudio: '/audio/camilo-favorito.mp4'
+  cancionTitulo: 'Melodía de muestra', cancionArtista: 'Instrumental original', cancionAudio: '/audio/demo-cancion.wav'
 };

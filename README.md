@@ -40,3 +40,5 @@ El proyecto se puede importar en Vercel como Vite con `pnpm build` y directorio 
 
 
 Esta copia está preparada como base independiente para personalizar una invitación de cliente.
+
+El reproductor comienza al tocar el sello para abrir la invitación. Los navegadores requieren esa acción del invitado para habilitar audio con sonido. Para cada canción elegida, verificá que la licencia cubra la publicación en una invitación web hecha para clientes; el archivo de audio por sí solo no acredita ese permiso.
