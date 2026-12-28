@@ -38,3 +38,5 @@ Las respuestas de esta muestra se guardan únicamente en el navegador y se puede
 
 El proyecto se puede importar en Vercel como Vite con `pnpm build` y directorio de salida `dist`. Antes de compartirlo hay que decidir quién podrá abrir la invitación y completar la conexión de los formularios. Este repositorio no publica automáticamente una web.
 
+
+Esta copia está preparada como base independiente para personalizar una invitación de cliente.
