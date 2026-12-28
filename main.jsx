@@ -174,7 +174,7 @@ function Invitation({data, musicState}) {
     <section className="love-note-wrap" aria-label="Unas palabras para nuestros invitados">
       <div className="love-note">
         <p>Nuestra historia de amor sigue creciendo y estamos por vivir uno de los momentos más especiales.</p>
-        <p>Queremos vivirlo junto a las personas que forman parte de nuestra historia.</p>
+        <p>Queremos vivirlo junto a las personas que forman parte de este camino.</p>
         <p>Los esperamos para brindar, emocionarnos y guardar juntos este recuerdo para toda la vida.</p>
       </div>
     </section>
@@ -210,13 +210,13 @@ function Invitation({data, musicState}) {
       <ResponseForm kind="rsvp"/>
     </section>
     <footer className="olive">
-      <svg className="footer-couple" viewBox="0 0 132 100" role="img" aria-label="Ilustración de una pareja tomada de la mano">
-        <circle cx="43" cy="24" r="11"/>
-        <circle cx="88" cy="24" r="11"/>
-        <path d="M31 83c0-18 3-31 12-38 5 7 10 10 14 10 5 0 9-3 14-10 5 4 8 11 10 19-3 2-6 4-10 4-5 0-8-4-11-8-3 5-5 10-5 23z"/>
-        <path d="M101 83c0-18-3-31-12-38-5 7-10 10-14 10-2 0-4-.5-6-1.5 2 3 5 5.5 9 5.5 3 0 5-1 7-3 3 5 5 10 5 27z"/>
-        <path className="couple-hand" d="M56 55c4 2 6 7 10 7s6-5 10-7"/>
-        <path className="couple-detail" d="M43 13c-7 1-11 7-11 13m56-13c7 1 11 7 11 13"/>
+      <svg className="footer-couple" viewBox="0 0 140 100" role="img" aria-label="Ilustración de una pareja de perfil caminando tomada de la mano">
+        <path d="M25 37c-5-4-7-11-6-18 2-11 12-17 22-14 8 2 13 9 13 17l6 5-6 4c-1 8-7 13-15 13-5 0-10-2-14-7z"/>
+        <path d="M72 37c-5-4-7-11-6-18 2-11 12-17 22-14 8 2 13 9 13 17l6 5-6 4c-1 8-7 13-15 13-5 0-10-2-14-7z"/>
+        <path className="couple-detail" d="M20 20c1-10 8-16 17-16 7 0 12 4 15 10m14 6c1-10 8-16 17-16 7 0 12 4 15 10"/>
+        <path d="M21 86c1-18 5-30 13-37 5 5 10 7 15 7s9-2 13-6c6 6 10 18 11 36z"/>
+        <path d="M68 86c1-18 5-30 13-37 5 5 10 7 15 7s9-2 13-6c6 6 10 18 11 36z"/>
+        <path className="couple-hand" d="M53 57c4 4 7 10 13 10 5 0 8-6 13-10"/>
       </svg>
       <p className="footer-thanks">Gracias por ser parte de nuestra historia. Los esperamos para celebrar juntos.</p>
       <div className="names">{names}</div><p>{shortDate(date)} · {data.ciudad}</p>
