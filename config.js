@@ -3,12 +3,11 @@ export const INVITACION = {
   fecha: '2027-11-20T19:00:00', ciudad: 'Buenos Aires',
   salon: 'Estancia de los Olivos · lugar de muestra', direccion: 'Dirección por confirmar',
   maps: '', tema: 'vino', fotoPrincipal: '/fotos/portada.jpg', galeria: [
-    '/fotos/galeria-1.jpg',
-    '/fotos/galeria-2.jpg',
-    '/fotos/galeria-3.jpg',
-    '/fotos/galeria-4.jpg',
-    '/fotos/galeria-5.jpg',
-    '/fotos/galeria-6.jpg'
+    'https://cdn.impultienda.ar/store-resources/e6178aa2-cf75-456d-8734-ec0e53e9abbb/1798480387750_pexels-jonathanborba-41822973.webp',
+    'https://cdn.impultienda.ar/store-resources/e6178aa2-cf75-456d-8734-ec0e53e9abbb/1798480353981_pexels-jonathanborba-41782139.webp',
+    'https://cdn.impultienda.ar/store-resources/e6178aa2-cf75-456d-8734-ec0e53e9abbb/1798480348837_pexels-jonathanborba-41782146.webp',
+    'https://cdn.impultienda.ar/store-resources/e6178aa2-cf75-456d-8734-ec0e53e9abbb/1798480349280_pexels-jonathanborba-41782145.webp',
+    'https://cdn.impultienda.ar/store-resources/e6178aa2-cf75-456d-8734-ec0e53e9abbb/1798480343798_pexels-jonathanborba-41822964.webp'
   ],
   vestimenta: 'Elegante', limite: '2027-11-01',
   regalos: 'Tu presencia es nuestro mejor regalo. Si deseás hacernos un obsequio, pronto compartiremos los datos.',

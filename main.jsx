@@ -150,7 +150,7 @@ function Gallery({photos}) {
       <div className="gallery-track">
         {[0, 1].map(copy => <div className="gallery-group" key={copy} aria-hidden={copy === 1}>
           {images.map((src, i) => <figure className="gallery-card" key={`${copy}-${i}`}>
-            <img src={src} alt={copy === 0 ? 'Foto ' + (i+1) + ' de la galería' : ''} loading="eager" decoding="async" />
+            <img src={src} alt={copy === 0 ? 'Foto ' + (i+1) + ' de la galería' : ''} loading={copy === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
           </figure>)}
         </div>)}
       </div>
