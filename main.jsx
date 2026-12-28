@@ -197,7 +197,7 @@ function Invitation({data, musicState}) {
       <p>¿Qué canción te gustaría bailar con nosotros?</p><ResponseForm kind="music"/>
     </section>
     <section className="section light">
-      <div className="icon">♧</div><h2>Tarjeta &amp; Regalos</h2>
+      <h2>Tarjeta &amp; Regalos</h2>
       <div className="card"><p>{data.regalos}</p>
         <p>{[data.titular, data.alias].filter(Boolean).join(' · ') || 'Datos bancarios pendientes de configurar.'}</p>
         <button className="button" disabled={!data.alias} onClick={copyAlias}>Copiar alias</button>
@@ -209,7 +209,18 @@ function Invitation({data, musicState}) {
       <p>Por favor confirmá antes del {format(new Date(data.limite+'T12:00:00'), {day:'numeric',month:'long',year:'numeric'})}</p>
       <ResponseForm kind="rsvp"/>
     </section>
-    <footer className="olive"><div className="names">{names}</div><p>{shortDate(date)} · {data.ciudad}</p></footer>
+    <footer className="olive">
+      <svg className="footer-couple" viewBox="0 0 132 100" role="img" aria-label="Ilustración de una pareja tomada de la mano">
+        <circle cx="43" cy="24" r="11"/>
+        <circle cx="88" cy="24" r="11"/>
+        <path d="M31 83c0-18 3-31 12-38 5 7 10 10 14 10 5 0 9-3 14-10 5 4 8 11 10 19-3 2-6 4-10 4-5 0-8-4-11-8-3 5-5 10-5 23z"/>
+        <path d="M101 83c0-18-3-31-12-38-5 7-10 10-14 10-2 0-4-.5-6-1.5 2 3 5 5.5 9 5.5 3 0 5-1 7-3 3 5 5 10 5 27z"/>
+        <path className="couple-hand" d="M56 55c4 2 6 7 10 7s6-5 10-7"/>
+        <path className="couple-detail" d="M43 13c-7 1-11 7-11 13m56-13c7 1 11 7 11 13"/>
+      </svg>
+      <p className="footer-thanks">Gracias por ser parte de nuestra historia. Los esperamos para celebrar juntos.</p>
+      <div className="names">{names}</div><p>{shortDate(date)} · {data.ciudad}</p>
+    </footer>
     <FloatingMusicPlayer title={data.cancionTitulo} artist={data.cancionArtista} src={data.cancionAudio} {...musicState}/>
   </main>;
 }
