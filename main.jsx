@@ -151,14 +151,17 @@ function Gallery({photos}) {
     let distance = 0;
     let previousTime = null;
     let frame = 0;
-    const speed = 20;
+    const speed = 22;
     const move = time => {
+      const loopWidth = firstGroup.getBoundingClientRect().width;
+      if (loopWidth > 0 && previousTime === null) {
+        track.style.transform = `translate3d(${-loopWidth}px, 0, 0)`;
+      }
       if (previousTime !== null) {
         distance += Math.min((time - previousTime) / 1000, 0.05) * speed;
-        const loopWidth = firstGroup.getBoundingClientRect().width;
         if (loopWidth > 0) {
           distance %= loopWidth;
-          track.style.transform = `translate3d(${-distance}px, 0, 0)`;
+          track.style.transform = `translate3d(${-loopWidth - distance}px, 0, 0)`;
         }
       }
       previousTime = time;
@@ -172,9 +175,9 @@ function Gallery({photos}) {
     <p>Un pequeño espacio para nuestros momentos especiales.</p>
     <div className="gallery-marquee" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
       <div className="gallery-track" ref={trackRef}>
-        {[0, 1].map(copy => <div className="gallery-group" key={copy} aria-hidden={copy === 1}>
+        {[0, 1, 2].map(copy => <div className="gallery-group" key={copy} aria-hidden={copy !== 1}>
           {images.map((src, i) => <figure className="gallery-card" key={`${copy}-${i}`}>
-            <img src={src} alt={copy === 0 ? 'Foto ' + (i+1) + ' de la galería' : ''} loading="eager" decoding="async" />
+            <img src={src} alt={copy === 1 ? 'Foto ' + (i+1) + ' de la galería' : ''} loading="eager" decoding="async" />
           </figure>)}
         </div>)}
       </div>
