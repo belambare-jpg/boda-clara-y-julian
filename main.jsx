@@ -50,7 +50,7 @@ function Envelope({data, onOpen, onStartMusic}) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     timer.current = setTimeout(() => {
       setPhase('fading');
-      timer.current = setTimeout(onOpen, reduced ? 0 : 480);
+      timer.current = setTimeout(onOpen, reduced ? 0 : 650);
     }, reduced ? 0 : 1650);
   }
   return <div className={'opening' + (phase !== 'closed' ? ' opening-active' : '') + (phase === 'fading' ? ' opening-fading' : '')}>
@@ -61,8 +61,11 @@ function Envelope({data, onOpen, onStartMusic}) {
         <span id="letterNames">{data.nombre1} &amp; {data.nombre2}</span>
         <small>{shortDate(new Date(data.fecha))}</small>
       </span>
-      <span className="envelope-pocket"/><span className="envelope-flap"/>
-      <svg className="envelope-seams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 50 82 100 48"/></svg>
+      <span className="envelope-fold envelope-fold-left"/>
+      <span className="envelope-fold envelope-fold-right"/>
+      <span className="envelope-fold envelope-fold-bottom"/>
+      <span className="envelope-flap"/>
+      <svg className="envelope-seams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 50 50 100 100"/></svg>
       <span className="wax">{data.iniciales.replaceAll(' ', '')}</span>
     </button>
     <button className="open-text" onClick={open}>Tocar para abrir <span/></button>
