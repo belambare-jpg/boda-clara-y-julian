@@ -162,7 +162,6 @@ function Invitation({data, musicState}) {
       <h1 className="names">{data.nombre1} &amp; {data.nombre2}</h1>
       <div className="portrait-frame"><img src={data.fotoPrincipal || venue} alt={data.fotoPrincipal ? 'Foto principal de la pareja' : 'Ilustración decorativa de muestra'}/></div>
       <p className="cover-date">{shortDate(date)}</p><p className="eyebrow city">{data.ciudad}</p>
-      <a className="scroll-link" href="#celebracion" aria-label="Ir a la celebración">↓</a>
     </section>
     <Gallery photos={data.galeria}/>
     <section id="celebracion" className="section light">
