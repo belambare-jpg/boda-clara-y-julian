@@ -218,7 +218,7 @@ const fields = [
   ['galeria','Fotos de galería, una ruta por línea','textarea'], ['regalos','Mensaje de regalos','textarea'],
   ['titular','Titular bancario','text'], ['alias','Alias bancario','text'],
   ['cancionTitulo','Título de la canción','text'], ['cancionArtista','Artista de la canción','text'],
-  ['cancionAudio','URL de audio MP3/OGG/WAV o ruta (ej. /audio/cancion.mp3)','url']
+  ['cancionAudio','URL o ruta de audio MP3/OGG/WAV/M4A/MP4 (ej. /audio/cancion.mp3)','url']
 ];
 
 function Editor({data, onSave, onClose, onReopen}) {

@@ -12,5 +12,5 @@ export const INVITACION = {
   vestimenta: 'Formal elegante', limite: '2027-11-01',
   regalos: 'Tu presencia es nuestro mejor regalo. Si deseás hacernos un obsequio, pronto compartiremos los datos.',
   titular: '', alias: '',
-  cancionTitulo: 'Melodía de muestra', cancionArtista: 'Instrumental original', cancionAudio: '/audio/demo-cancion.wav'
+  cancionTitulo: 'Favorito', cancionArtista: 'Camilo', cancionAudio: '/audio/camilo-favorito.mp4'
 };
