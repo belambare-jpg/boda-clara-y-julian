@@ -173,6 +173,7 @@ function Invitation({data, musicState}) {
     </section>
     <section className="love-note-wrap" aria-label="Unas palabras para nuestros invitados">
       <div className="love-note">
+        <h2 className="love-note-title">Queridos invitados</h2>
         <p>Nuestra historia de amor sigue creciendo y estamos por vivir uno de los momentos más especiales.</p>
         <p>Queremos vivirlo junto a las personas que forman parte de este camino.</p>
         <p>Los esperamos para brindar, emocionarnos y guardar juntos este recuerdo para toda la vida.</p>
@@ -190,25 +191,20 @@ function Invitation({data, musicState}) {
     </section>
     <Countdown fecha={data.fecha}/>
     <section className="section olive dress-code">
-      <svg className="dress-couple" viewBox="0 0 120 92" role="img" aria-label="Novios de la mano: él con traje y ella con vestido">
-        <g className="dress-groom">
-          <circle cx="34" cy="18" r="8"/>
-          <path className="dress-hair" d="M26 17c0-7 5-12 11-12 5 0 9 3 10 8-4-2-7-2-10 0-3 2-6 3-11 4z"/>
-          <path className="dress-suit" d="M23 37l7-8h9l8 8 4 34H20z"/>
-          <path className="dress-shirt" d="M30 30l5 7 5-7 3 18-8 7-8-7z"/>
-          <path className="dress-tie" d="M34 38h3l2 12-4 5-4-5z"/>
-          <path className="dress-legs" d="M26 70h11l-1 16h-9zm12 0h10l2 16H39z"/>
-        </g>
-        <g className="dress-bride">
-          <path className="dress-veil" d="M74 16c-1-10 5-14 12-14 9 0 13 7 12 16l4 35-11-5-4-13-8 13-11 4 6-26z"/>
-          <circle cx="84" cy="18" r="8"/>
-          <path className="dress-hair" d="M76 17c0-7 4-11 10-11 6 0 10 4 11 10-3-2-5-4-8-4-4 0-7 3-13 5z"/>
-          <path className="dress-gown" d="M77 31l7 4 7-4 6 10 16 44H60l16-44z"/>
-          <path className="dress-gown-detail" d="M84 36v13m0 0-12 34m12-34 13 34"/>
-        </g>
-        <g className="dress-groom-arm"><path d="M44 41q8 6 17 13"/><circle cx="61" cy="54" r="2.3"/></g>
-        <g className="dress-bride-arm"><path d="M76 41q-7 6-12 13"/><circle cx="63" cy="54" r="2.3"/></g>
-        <path className="dress-hands-joined" d="M59 54q3-5 6 0"/>
+      <svg className="dress-couple" viewBox="0 0 120 92" role="img" aria-label="Novios de perfil tomados de la mano, él con traje y ella con vestido">
+        <path className="dress-veil" d="M78 17q-3-14 8-14 12 0 11 15l8 27-11-6-9-11-8 17-7-5z"/>
+        <circle className="dress-face" cx="38" cy="18" r="8"/><circle className="dress-face" cx="82" cy="18" r="8"/>
+        <path className="dress-groom-hair" d="M30 17Q31 6 40 7q7 1 8 8l-6-3q-4 5-12 5z"/>
+        <path className="dress-bride-hair" d="M74 17Q74 7 82 7q9 0 10 10-5-4-9-4-3 4-9 4z"/>
+        <path className="dress-suit" d="M29 35l8-7 9 2 8 8 3 37H25z"/>
+        <path className="dress-shirt" d="M37 29l5 9 5-7 3 19-8 7-8-7z"/>
+        <path className="dress-tie" d="M40 39h4l2 11-4 5-4-5z"/>
+        <path className="dress-gown" d="M76 31l7-3 8 4 8 9 13 34H61l13-34z"/>
+        <path className="dress-gown-detail" d="M83 35v12m0 0L70 72m13-25 15 25"/>
+        <path className="dress-groom-arm" d="M51 39q7 7 14 15"/><path className="dress-bride-arm" d="M76 39q-6 7-11 15"/>
+        <circle className="dress-hand" cx="65" cy="54" r="2.5"/>
+        <path className="dress-legs" d="M31 72v15m13-15v15m25-15-2 15m24-15 4 15"/>
+        <path className="dress-hands-joined" d="M61 54q4-5 8 0"/>
       </svg>
       <p className="eyebrow">Código de vestimenta</p><h2>Elegante</h2>
     </section>
@@ -230,18 +226,19 @@ function Invitation({data, musicState}) {
       <ResponseForm kind="rsvp"/>
     </section>
     <footer className="olive">
-      <svg className="footer-couple" viewBox="0 0 132 100" role="img" aria-label="Ilustración de una novia con vestido y un novio con traje, tomados de la mano">
-        <path className="footer-veil" d="M78 25c-4-12 1-21 11-21 10 0 15 9 13 22l-4 22-11-8-8 8-8-9z"/>
-        <circle className="footer-head" cx="42" cy="20" r="9"/>
-        <circle className="footer-head" cx="88" cy="20" r="9"/>
-        <path className="footer-hair" d="M32 20c0-8 5-13 11-13 6 0 10 4 11 11-4-3-7-4-11-1-3 2-6 3-11 3zm47 0c0-8 5-13 11-13 6 0 10 4 11 11-4-3-7-4-11-1-3 2-6 3-11 3z"/>
-        <path className="footer-suit" d="M29 40l7-7h13l8 8 4 42H25z"/>
-        <path className="footer-lapel" d="M36 34l7 10 7-10m-7 10v18"/>
-        <path className="footer-dress" d="M78 34l10 5 10-5 7 11 15 39H60l15-39z"/>
-        <path className="footer-arm" d="M55 45q6 8 12 11m15-11q-7 8-15 11"/>
-        <path className="footer-hands" d="M64 56q3-4 6 0"/>
-        <path className="footer-legs" d="M32 83v11m17-11v11"/>
-        <path className="footer-dress-detail" d="M88 41v39m0-22L72 80m16-22 16 22"/>
+      <svg className="footer-couple" viewBox="0 0 132 100" role="img" aria-label="Pareja de novios caminando de perfil; él con traje y ella con vestido y velo">
+        <path className="footer-veil" d="M82 25Q75 8 88 5q15-2 17 15l4 27-10-5-10-10-8 16-8-5z"/>
+        <circle className="footer-head" cx="43" cy="21" r="9"/><circle className="footer-head" cx="88" cy="21" r="9"/>
+        <path className="footer-groom-hair" d="M34 20Q35 8 44 9q8 1 9 10l-7-4q-4 5-12 5z"/>
+        <path className="footer-bride-hair" d="M79 20Q79 9 88 10q9 0 10 11-5-4-10-4-3 4-9 3z"/>
+        <path className="footer-suit" d="M34 39l8-7 10 2 8 9 4 39H29z"/>
+        <path className="footer-shirt" d="M42 33l6 9 6-7 2 18-8 7-8-7z"/>
+        <path className="footer-dress" d="M81 34l8-3 9 5 7 10 15 42H68l12-42z"/>
+        <path className="footer-lapel" d="M42 34l7 10 7-9m-7 9v12"/>
+        <path className="footer-joined-arms" d="M59 46q8 7 13 12m17-12q-9 6-17 12"/>
+        <path className="footer-legs" d="M37 82l-3 14m16-14 3 14m30-14-4 14m20-14 5 14"/>
+        <path className="footer-dress-detail" d="M89 42v39m0-20L76 84m13-23 17 23"/>
+        <path className="footer-hands" d="M69 58q4-5 8 0"/>
       </svg>
       <p className="footer-thanks">Gracias por ser parte de nuestra historia. Los esperamos para celebrar juntos.</p>
       <div className="names">{names}</div><p>{shortDate(date)} · {data.ciudad}</p>
