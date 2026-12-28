@@ -48,7 +48,7 @@ function Envelope({data, onOpen, onStartMusic}) {
     setOpening(true);
     onStartMusic();
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    timer.current = setTimeout(onOpen, reduced ? 0 : 1250);
+    timer.current = setTimeout(onOpen, reduced ? 0 : 1800);
   }
   return <div className={'opening' + (opening ? ' opening-active' : '')}>
     <p className="eyebrow">Invitación digital</p>
@@ -83,7 +83,7 @@ function Countdown({fecha}) {
 }
 
 function SectionSeparator() {
-  return <div className="section-separator" aria-hidden="true"><span>✧</span></div>;
+  return <div className="section-separator" aria-hidden="true"><span/></div>;
 }
 
 function FloatingMusicPlayer({title, artist, src, audioRef, playing, setPlaying, error, setError}) {
