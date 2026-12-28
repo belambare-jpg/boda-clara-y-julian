@@ -275,6 +275,13 @@ function App() {
   const [opened, setOpened] = useState(false);
   const [editing, setEditing] = useState(false);
   useEffect(() => {
+    if (!opened || !data.cancionAudio) return;
+    const audio = audioRef.current;
+    if (!audio || !audio.paused) return;
+    audio.play().then(() => { setPlaying(true); setAudioError(false); })
+      .catch(() => { setPlaying(false); setAudioError(true); });
+  }, [opened, data.cancionAudio]);
+  useEffect(() => {
     document.body.dataset.theme = data.tema || 'oliva';
     document.body.dataset.hasMusic = data.cancionAudio ? 'true' : 'false';
   }, [data.tema, data.cancionAudio]);
