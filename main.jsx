@@ -257,6 +257,13 @@ function App() {
     if ((!Array.isArray(initial.galeria) || !initial.galeria.some(Boolean)) && INVITACION.galeria.length) {
       initial.galeria = INVITACION.galeria;
     }
+    // Old preview settings can retain an empty or YouTube-only audio URL;
+    // use the project's bundled audio in those cases.
+    if (!initial.cancionAudio || /(?:youtube\.com|youtu\.be)/i.test(initial.cancionAudio)) {
+      initial.cancionAudio = INVITACION.cancionAudio;
+      initial.cancionTitulo = INVITACION.cancionTitulo;
+      initial.cancionArtista = INVITACION.cancionArtista;
+    }
     return initial;
   });
   const [opened, setOpened] = useState(false);
