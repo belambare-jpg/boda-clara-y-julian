@@ -138,39 +138,16 @@ function ResponseForm({kind}) {
 
 function Gallery({photos}) {
   const images = photos?.filter(Boolean).length ? photos.filter(Boolean) : Array.from({length:4}, (_, i) => botanical(i));
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [selected, setSelected] = useState(null);
-  const step = n => setSelected(i => (i + n + images.length) % images.length);
-  const move = n => setCurrentIndex(i => (i + n + images.length) % images.length);
-  useEffect(() => {
-    if (paused || hovered || images.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => move(1), 5000);
-    return () => window.clearInterval(timer);
-  }, [hovered, images.length, paused]);
   return <section className="section gallery-section">
     <p className="eyebrow">Nuestros recuerdos</p><h2>Galería</h2>
     <p>Un pequeño espacio para nuestros momentos especiales.</p>
-    <div className="gallery-carousel" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-      <button className="gallery-image" onClick={() => setSelected(currentIndex)} aria-label={'Ampliar imagen ' + (currentIndex+1) + ' de ' + images.length}>
-        <img src={images[currentIndex]} alt={'Foto ' + (currentIndex+1) + ' de la galería'} fetchPriority={currentIndex === 0 ? 'high' : 'auto'} />
-      </button>
-      <div className="gallery-controls">
-        <button className="gallery-control" onClick={() => move(-1)} aria-label="Foto anterior">‹</button>
-        <span className="gallery-count" aria-live="polite">{currentIndex+1} / {images.length}</span>
-        <button className="gallery-control" onClick={() => setPaused(p => !p)} aria-label={paused ? 'Reanudar carrusel' : 'Pausar carrusel'}>{paused ? '▶' : 'Ⅱ'}</button>
-        <button className="gallery-control" onClick={() => move(1)} aria-label="Foto siguiente">›</button>
-      </div>
-      <div className="gallery-dots" aria-label="Elegir foto">
-        {images.map((_, i) => <button key={i} className={i === currentIndex ? 'active' : ''} onClick={() => setCurrentIndex(i)} aria-label={'Mostrar foto ' + (i+1)} aria-current={i === currentIndex ? 'true' : undefined}/>) }
+    <div className="gallery-marquee" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
+      <div className="gallery-track">
+        {[...images, ...images].map((src, i) => <figure className="gallery-card" key={i} aria-hidden={i >= images.length}>
+          <img src={src} alt={i < images.length ? 'Foto ' + (i+1) + ' de la galería' : ''} loading={i < 2 ? 'eager' : 'lazy'} />
+        </figure>)}
       </div>
     </div>
-    {selected !== null && <Modal title="Galería ampliada" onClose={() => setSelected(null)} className="photo-modal">
-      <button className="photo-close" onClick={() => setSelected(null)} aria-label="Cerrar">×</button>
-      <img src={images[selected]} alt={'Imagen ampliada ' + (selected+1)}/>
-      <div className="actions"><button onClick={() => step(-1)}>← Anterior</button><button onClick={() => step(1)}>Siguiente →</button></div>
-    </Modal>}
   </section>;
 }
 

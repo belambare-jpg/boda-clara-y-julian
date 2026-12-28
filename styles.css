@@ -77,16 +77,12 @@ input,select,textarea{display:block;width:100%;margin-top:7px;padding:11px;borde
 .music-track{grid-column:3;grid-row:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1rem;line-height:1.2;font-style:italic}
 .music-error{position:absolute;right:12px;bottom:calc(100% + 6px);border-radius:5px;padding:5px 9px;background:var(--deep);color:var(--white);font: .72rem Arial,sans-serif}
 body[data-has-music="true"] .edit{bottom:82px}
-.gallery-carousel{max-width:560px;margin:28px auto 0}
-.gallery-image{display:block;width:100%;aspect-ratio:3/4;max-height:720px;padding:6px;border:0;background:var(--white);box-shadow:0 4px 18px #463d2c28;overflow:hidden}
-.gallery-image img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:16px auto 0}
-.gallery-control{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--olive);font:1.6rem/1 Arial,sans-serif}
-.gallery-control:hover,.gallery-control:focus-visible{background:var(--olive);color:var(--white)}
-.gallery-count{min-width:52px;font:600 .7rem Arial,sans-serif;letter-spacing:.12em;color:var(--muted);text-align:center}
-.gallery-dots{display:flex;justify-content:center;gap:9px;margin-top:12px}
-.gallery-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#bcb8aa}
-.gallery-dots button.active{background:var(--olive);transform:scale(1.2)}
+.gallery-marquee{--gallery-gap:18px;--gallery-half-gap:9px;width:100%;overflow:hidden;margin:28px auto 0;padding:0 0 8px}
+.gallery-track{display:flex;width:max-content;gap:var(--gallery-gap);animation:gallery-scroll 42s linear infinite;will-change:transform}
+.gallery-marquee:hover .gallery-track{animation-play-state:paused}
+.gallery-card{flex:0 0 clamp(190px,20vw,270px);aspect-ratio:3/4;margin:0;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--white);box-shadow:0 4px 14px #463d2c18;overflow:hidden}
+.gallery-card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
+@keyframes gallery-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - var(--gallery-half-gap)))}}
 footer .names{color:var(--white);font-size:clamp(2.5rem,6vw,4rem)}
 .edit{position:fixed;bottom:15px;right:15px;z-index:10;background:var(--white);color:var(--olive);border:1px solid var(--line);border-radius:30px;padding:12px 15px;box-shadow:0 3px 14px #0002;letter-spacing:.05em}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);width:min(92vw,440px);max-height:88svh;padding:24px}
@@ -102,5 +98,5 @@ dialog p{margin:8px 0 16px}
 .photo-modal{width:min(92vw,600px);text-align:center;position:fixed;margin:auto}
 .photo-modal img{max-width:100%;max-height:65svh;margin:auto}
 .photo-close{position:absolute;right:8px;top:8px;border:0;border-radius:50%;background:var(--white);font-size:1.5rem;width:34px;height:34px}
-@media(max-width:600px){.gallery-carousel{max-width:440px}.gallery-image{max-height:620px}.gallery-controls{gap:18px}.gallery-control{width:38px;height:38px}.section,footer{padding:55px 16px}.card{padding:23px 17px}.envelope{margin:50px 0 30px}.edit{font-size:.58rem}.floating-music{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:9px;padding:8px 12px;width:min(360px,calc(100vw - 24px))}.music-toggle{width:38px;height:38px}.music-label{font-size:.5rem}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:600px){.gallery-marquee{--gallery-gap:14px;--gallery-half-gap:7px}.gallery-card{flex-basis:210px}.section,footer{padding:55px 16px}.card{padding:23px 17px}.envelope{margin:50px 0 30px}.edit{font-size:.58rem}.floating-music{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:9px;padding:8px 12px;width:min(360px,calc(100vw - 24px))}.music-toggle{width:38px;height:38px}.music-label{font-size:.5rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.gallery-marquee{overflow-x:auto}.gallery-track{animation:none}}
