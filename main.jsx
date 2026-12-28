@@ -50,8 +50,8 @@ function Envelope({data, onOpen, onStartMusic}) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     timer.current = setTimeout(() => {
       setPhase('fading');
-      timer.current = setTimeout(onOpen, reduced ? 0 : 650);
-    }, reduced ? 0 : 1650);
+      timer.current = setTimeout(onOpen, reduced ? 0 : 1100);
+    }, reduced ? 0 : 2400);
   }
   return <div className={'opening' + (phase !== 'closed' ? ' opening-active' : '') + (phase === 'fading' ? ' opening-fading' : '')}>
     <p className="eyebrow">Invitación digital</p>
@@ -88,10 +88,6 @@ function Countdown({fecha}) {
         <div className="time" key={label}><strong>{String(values[i]).padStart(2,'0')}</strong><small>{label}</small></div>
       )}</div>}
   </section>;
-}
-
-function SectionSeparator() {
-  return <div className="section-separator" aria-hidden="true"><span/></div>;
 }
 
 function FloatingMusicPlayer({title, artist, src, audioRef, playing, setPlaying, error, setError}) {
@@ -175,9 +171,7 @@ function Invitation({data, musicState}) {
       <div className="portrait-frame"><img src={data.fotoPrincipal || venue} alt={data.fotoPrincipal ? 'Foto principal de la pareja' : 'Ilustración decorativa de muestra'}/></div>
       <p className="cover-date">{shortDate(date)}</p><p className="eyebrow city">{data.ciudad}</p>
     </section>
-    <SectionSeparator/>
     <Gallery photos={data.galeria}/>
-    <SectionSeparator/>
     <section id="celebracion" className="section light">
       <p className="eyebrow">Nos encontramos</p><h2>La Celebración</h2>
       <div className="card"><div className="icon">⌖</div><h3>{data.salon}</h3>
@@ -187,18 +181,14 @@ function Invitation({data, musicState}) {
           <button className="button" disabled>Ubicación por confirmar</button>}
       </div>
     </section>
-    <SectionSeparator/>
     <Countdown fecha={data.fecha}/>
-    <SectionSeparator/>
     <section className="section olive dress-code">
       <p className="eyebrow">Código de vestimenta</p><h2>Elegante</h2>
     </section>
-    <SectionSeparator/>
     <section className="section light">
       <p className="eyebrow">La pista de baile</p><h2>Música para la fiesta</h2>
       <p>¿Qué canción te gustaría bailar con nosotros?</p><ResponseForm kind="music"/>
     </section>
-    <SectionSeparator/>
     <section className="section light">
       <div className="icon">♧</div><h2>Tarjeta &amp; Regalos</h2>
       <div className="card"><p>{data.regalos}</p>
@@ -207,13 +197,11 @@ function Invitation({data, musicState}) {
         <p role="status">{giftFeedback}</p>
       </div>
     </section>
-    <SectionSeparator/>
     <section className="section light">
       <p className="eyebrow">Te esperamos</p><h2>Confirmar Presencia</h2>
       <p>Por favor confirmá antes del {format(new Date(data.limite+'T12:00:00'), {day:'numeric',month:'long',year:'numeric'})}</p>
       <ResponseForm kind="rsvp"/>
     </section>
-    <SectionSeparator/>
     <footer className="olive"><div className="names">{names}</div><p>{shortDate(date)} · {data.ciudad}</p></footer>
     <FloatingMusicPlayer title={data.cancionTitulo} artist={data.cancionArtista} src={data.cancionAudio} {...musicState}/>
   </main>;
