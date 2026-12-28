@@ -149,7 +149,7 @@ function Gallery({photos}) {
     <div className="gallery-marquee" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
       <div className="gallery-track">
         {[...images, ...images].map((src, i) => <figure className="gallery-card" key={i} aria-hidden={i >= images.length}>
-          <img src={src} alt={i < images.length ? 'Foto ' + (i+1) + ' de la galería' : ''} loading={i < 2 ? 'eager' : 'lazy'} />
+          <img src={src} alt={i < images.length ? 'Foto ' + (i+1) + ' de la galería' : ''} loading="eager" decoding="async" />
         </figure>)}
       </div>
     </div>
@@ -294,6 +294,7 @@ function App() {
   const [data, setData] = useState(() => {
     const saved = read('wedding-preview-config', {});
     const initial = {...INVITACION, ...saved};
+    if (!initial.fotoPrincipal) initial.fotoPrincipal = INVITACION.fotoPrincipal;
     // Older preview settings can contain an empty gallery; keep the project photos as its default.
     if ((!Array.isArray(initial.galeria) || !initial.galeria.some(Boolean)) && INVITACION.galeria.length) {
       initial.galeria = INVITACION.galeria;

@@ -2,7 +2,7 @@ export const INVITACION = {
   nombre1: 'Clara', nombre2: 'Julián', iniciales: 'C & J',
   fecha: '2027-11-20T19:00:00', ciudad: 'Buenos Aires',
   salon: 'Estancia de los Olivos · lugar de muestra', direccion: 'Dirección por confirmar',
-  maps: '', fotoPrincipal: '', galeria: [
+  maps: '', fotoPrincipal: '/fotos/galeria-1.jpg', galeria: [
     '/fotos/galeria-1.jpg',
     '/fotos/galeria-2.jpg',
     '/fotos/galeria-3.jpg',
