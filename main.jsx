@@ -148,9 +148,11 @@ function Gallery({photos}) {
     <p>Un pequeño espacio para nuestros momentos especiales.</p>
     <div className="gallery-marquee" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
       <div className="gallery-track">
-        {[...images, ...images].map((src, i) => <figure className="gallery-card" key={i} aria-hidden={i >= images.length}>
-          <img src={src} alt={i < images.length ? 'Foto ' + (i+1) + ' de la galería' : ''} loading="eager" decoding="async" />
-        </figure>)}
+        {[0, 1].map(copy => <div className="gallery-group" key={copy} aria-hidden={copy === 1}>
+          {images.map((src, i) => <figure className="gallery-card" key={`${copy}-${i}`}>
+            <img src={src} alt={copy === 0 ? 'Foto ' + (i+1) + ' de la galería' : ''} loading="eager" decoding="async" />
+          </figure>)}
+        </div>)}
       </div>
     </div>
   </section>;

@@ -7,7 +7,8 @@ export const INVITACION = {
     '/fotos/galeria-2.jpg',
     '/fotos/galeria-3.jpg',
     '/fotos/galeria-4.jpg',
-    '/fotos/galeria-5.jpg'
+    '/fotos/galeria-5.jpg',
+    '/fotos/galeria-6.jpg'
   ],
   vestimenta: 'Elegante', limite: '2027-11-01',
   regalos: 'Tu presencia es nuestro mejor regalo. Si deseás hacernos un obsequio, pronto compartiremos los datos.',
