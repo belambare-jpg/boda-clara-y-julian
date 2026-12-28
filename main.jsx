@@ -51,7 +51,7 @@ function Envelope({data, onOpen, onStartMusic}) {
     timer.current = setTimeout(() => {
       setPhase('fading');
       timer.current = setTimeout(onOpen, reduced ? 0 : 480);
-    }, reduced ? 0 : 1350);
+    }, reduced ? 0 : 1650);
   }
   return <div className={'opening' + (phase !== 'closed' ? ' opening-active' : '') + (phase === 'fading' ? ' opening-fading' : '')}>
     <p className="eyebrow">Invitación digital</p>
