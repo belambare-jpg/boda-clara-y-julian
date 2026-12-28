@@ -143,14 +143,38 @@ function ResponseForm({kind}) {
 
 function Gallery({photos}) {
   const images = photos?.filter(Boolean).length ? photos.filter(Boolean) : Array.from({length:4}, (_, i) => botanical(i));
+  const trackRef = useRef(null);
+  useEffect(() => {
+    const track = trackRef.current;
+    const firstGroup = track?.querySelector('.gallery-group');
+    if (!track || !firstGroup) return;
+    let distance = 0;
+    let previousTime = null;
+    let frame = 0;
+    const speed = 15;
+    const move = time => {
+      if (previousTime !== null) {
+        distance += Math.min((time - previousTime) / 1000, 0.05) * speed;
+        const loopWidth = firstGroup.getBoundingClientRect().width;
+        if (loopWidth > 0) {
+          distance %= loopWidth;
+          track.style.transform = `translate3d(${-distance}px, 0, 0)`;
+        }
+      }
+      previousTime = time;
+      frame = requestAnimationFrame(move);
+    };
+    frame = requestAnimationFrame(move);
+    return () => cancelAnimationFrame(frame);
+  }, [images.length]);
   return <section className="section gallery-section">
     <p className="eyebrow">Nuestros recuerdos</p><h2>Galería</h2>
     <p>Un pequeño espacio para nuestros momentos especiales.</p>
     <div className="gallery-marquee" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
-      <div className="gallery-track">
+      <div className="gallery-track" ref={trackRef}>
         {[0, 1].map(copy => <div className="gallery-group" key={copy} aria-hidden={copy === 1}>
           {images.map((src, i) => <figure className="gallery-card" key={`${copy}-${i}`}>
-            <img src={src} alt={copy === 0 ? 'Foto ' + (i+1) + ' de la galería' : ''} loading={copy === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            <img src={src} alt={copy === 0 ? 'Foto ' + (i+1) + ' de la galería' : ''} loading={copy === 0 ? 'eager' : 'lazy'} decoding="async" />
           </figure>)}
         </div>)}
       </div>
