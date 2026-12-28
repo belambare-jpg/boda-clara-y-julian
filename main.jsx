@@ -190,6 +190,26 @@ function Invitation({data, musicState}) {
     </section>
     <Countdown fecha={data.fecha}/>
     <section className="section olive dress-code">
+      <svg className="dress-couple" viewBox="0 0 120 92" role="img" aria-label="Novios de la mano: él con traje y ella con vestido">
+        <g className="dress-groom">
+          <circle cx="34" cy="18" r="8"/>
+          <path className="dress-hair" d="M26 17c0-7 5-12 11-12 5 0 9 3 10 8-4-2-7-2-10 0-3 2-6 3-11 4z"/>
+          <path className="dress-suit" d="M23 37l7-8h9l8 8 4 34H20z"/>
+          <path className="dress-shirt" d="M30 30l5 7 5-7 3 18-8 7-8-7z"/>
+          <path className="dress-tie" d="M34 38h3l2 12-4 5-4-5z"/>
+          <path className="dress-legs" d="M26 70h11l-1 16h-9zm12 0h10l2 16H39z"/>
+        </g>
+        <g className="dress-bride">
+          <path className="dress-veil" d="M74 16c-1-10 5-14 12-14 9 0 13 7 12 16l4 35-11-5-4-13-8 13-11 4 6-26z"/>
+          <circle cx="84" cy="18" r="8"/>
+          <path className="dress-hair" d="M76 17c0-7 4-11 10-11 6 0 10 4 11 10-3-2-5-4-8-4-4 0-7 3-13 5z"/>
+          <path className="dress-gown" d="M77 31l7 4 7-4 6 10 16 44H60l16-44z"/>
+          <path className="dress-gown-detail" d="M84 36v13m0 0-12 34m12-34 13 34"/>
+        </g>
+        <g className="dress-groom-arm"><path d="M44 41q8 6 17 13"/><circle cx="61" cy="54" r="2.3"/></g>
+        <g className="dress-bride-arm"><path d="M76 41q-7 6-12 13"/><circle cx="63" cy="54" r="2.3"/></g>
+        <path className="dress-hands-joined" d="M59 54q3-5 6 0"/>
+      </svg>
       <p className="eyebrow">Código de vestimenta</p><h2>Elegante</h2>
     </section>
     <section className="section light">
@@ -210,13 +230,18 @@ function Invitation({data, musicState}) {
       <ResponseForm kind="rsvp"/>
     </section>
     <footer className="olive">
-      <svg className="footer-couple" viewBox="0 0 140 100" role="img" aria-label="Ilustración de una pareja de perfil caminando tomada de la mano">
-        <path d="M25 37c-5-4-7-11-6-18 2-11 12-17 22-14 8 2 13 9 13 17l6 5-6 4c-1 8-7 13-15 13-5 0-10-2-14-7z"/>
-        <path d="M72 37c-5-4-7-11-6-18 2-11 12-17 22-14 8 2 13 9 13 17l6 5-6 4c-1 8-7 13-15 13-5 0-10-2-14-7z"/>
-        <path className="couple-detail" d="M20 20c1-10 8-16 17-16 7 0 12 4 15 10m14 6c1-10 8-16 17-16 7 0 12 4 15 10"/>
-        <path d="M21 86c1-18 5-30 13-37 5 5 10 7 15 7s9-2 13-6c6 6 10 18 11 36z"/>
-        <path d="M68 86c1-18 5-30 13-37 5 5 10 7 15 7s9-2 13-6c6 6 10 18 11 36z"/>
-        <path className="couple-hand" d="M53 57c4 4 7 10 13 10 5 0 8-6 13-10"/>
+      <svg className="footer-couple" viewBox="0 0 132 100" role="img" aria-label="Ilustración de una novia con vestido y un novio con traje, tomados de la mano">
+        <path className="footer-veil" d="M78 25c-4-12 1-21 11-21 10 0 15 9 13 22l-4 22-11-8-8 8-8-9z"/>
+        <circle className="footer-head" cx="42" cy="20" r="9"/>
+        <circle className="footer-head" cx="88" cy="20" r="9"/>
+        <path className="footer-hair" d="M32 20c0-8 5-13 11-13 6 0 10 4 11 11-4-3-7-4-11-1-3 2-6 3-11 3zm47 0c0-8 5-13 11-13 6 0 10 4 11 11-4-3-7-4-11-1-3 2-6 3-11 3z"/>
+        <path className="footer-suit" d="M29 40l7-7h13l8 8 4 42H25z"/>
+        <path className="footer-lapel" d="M36 34l7 10 7-10m-7 10v18"/>
+        <path className="footer-dress" d="M78 34l10 5 10-5 7 11 15 39H60l15-39z"/>
+        <path className="footer-arm" d="M55 45q6 8 12 11m15-11q-7 8-15 11"/>
+        <path className="footer-hands" d="M64 56q3-4 6 0"/>
+        <path className="footer-legs" d="M32 83v11m17-11v11"/>
+        <path className="footer-dress-detail" d="M88 41v39m0-22L72 80m16-22 16 22"/>
       </svg>
       <p className="footer-thanks">Gracias por ser parte de nuestra historia. Los esperamos para celebrar juntos.</p>
       <div className="names">{names}</div><p>{shortDate(date)} · {data.ciudad}</p>
