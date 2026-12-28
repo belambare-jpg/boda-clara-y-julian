@@ -265,7 +265,7 @@ function App() {
       initial.cancionTitulo = INVITACION.cancionTitulo;
       initial.cancionArtista = INVITACION.cancionArtista;
     }
-    if (/camilo-favorito\.mp4/i.test(initial.cancionAudio || '')) {
+    if (initial.cancionTitulo === 'Melodía de muestra' && initial.cancionArtista === 'Instrumental original') {
       initial.cancionAudio = INVITACION.cancionAudio;
       initial.cancionTitulo = INVITACION.cancionTitulo;
       initial.cancionArtista = INVITACION.cancionArtista;
@@ -295,7 +295,7 @@ function App() {
       .catch(() => { setPlaying(false); setAudioError(true); });
   }
   return <>
-    <audio ref={audioRef} src={data.cancionAudio || undefined} preload="auto" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)}/>
+    <audio ref={audioRef} src={data.cancionAudio || undefined} preload="metadata" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} onError={() => {setPlaying(false); setAudioError(true);}}/>
     {opened ? <Invitation data={data} musicState={{audioRef, playing, setPlaying, error:audioError, setError:setAudioError}}/> : <Envelope data={data} onStartMusic={startMusic} onOpen={() => {setOpened(true); window.scrollTo(0,0);}}/>}
     <button className="edit" onClick={() => setEditing(true)}>✎ Personalizar muestra</button>
     {editing && <Editor data={data} onSave={save} onClose={() => setEditing(false)} onReopen={() => {setEditing(false); setOpened(false); window.scrollTo(0,0);}}/>}
