@@ -40,24 +40,29 @@ function Modal({title, onClose, children, className = ''}) {
 }
 
 function Envelope({data, onOpen, onStartMusic}) {
-  const [opening, setOpening] = useState(false);
+  const [phase, setPhase] = useState('closed');
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
   function open() {
-    if (opening) return;
-    setOpening(true);
+    if (phase !== 'closed') return;
+    setPhase('opening');
     onStartMusic();
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    timer.current = setTimeout(onOpen, reduced ? 0 : 1800);
+    timer.current = setTimeout(() => {
+      setPhase('fading');
+      timer.current = setTimeout(onOpen, reduced ? 0 : 480);
+    }, reduced ? 0 : 1350);
   }
-  return <div className={'opening' + (opening ? ' opening-active' : '')}>
+  return <div className={'opening' + (phase !== 'closed' ? ' opening-active' : '') + (phase === 'fading' ? ' opening-fading' : '')}>
     <p className="eyebrow">Invitación digital</p>
     <button className="envelope" onClick={open} aria-label="Quitar el sello y abrir la invitación">
+      <span className="envelope-back"/>
       <span className="envelope-letter"><small>Save the date</small>
         <span id="letterNames">{data.nombre1} &amp; {data.nombre2}</span>
         <small>{shortDate(new Date(data.fecha))}</small>
       </span>
       <span className="envelope-pocket"/><span className="envelope-flap"/>
+      <svg className="envelope-seams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 50 82 100 48"/></svg>
       <span className="wax">{data.iniciales.replaceAll(' ', '')}</span>
     </button>
     <button className="open-text" onClick={open}>Tocar para abrir <span/></button>

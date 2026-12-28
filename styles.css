@@ -17,19 +17,22 @@ p{line-height:1.65}
 .opening{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fffdf5 0%,var(--paper) 65%,#e8e0ce 100%);padding:35px 20px}
 .opening h1{font-weight:400;font-size:clamp(2.5rem,7vw,5rem);font-style:italic;letter-spacing:-.055em}
 .opening .eyebrow{margin-bottom:0;letter-spacing:.24em;color:#77766a}
-.envelope{position:relative;isolation:isolate;width:min(78vw,500px);aspect-ratio:1.65;margin:55px 0 40px;padding:0;border:0;border-radius:3px;background:var(--deep);box-shadow:0 24px 40px #30291f38;perspective:1100px;overflow:visible}
+.envelope{position:relative;isolation:isolate;width:min(78vw,500px);aspect-ratio:1.65;margin:55px 0 40px;padding:0;border:0;border-radius:3px;background:transparent;box-shadow:0 24px 40px #30291f38;perspective:1100px;overflow:visible;transition:opacity .48s ease,transform .48s ease}
+.envelope-back{position:absolute;inset:0;z-index:0;background:linear-gradient(145deg,var(--olive),var(--deep));clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%)}
 .envelope-letter{position:absolute;inset:7% 9% 6%;z-index:1;background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:clamp(1.5rem,4vw,2.7rem);font-style:italic;transition:transform 1s cubic-bezier(.2,.72,.24,1) .2s,box-shadow .5s .5s}
 .envelope-letter small{font:600 .55rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.23em;color:var(--muted)}
 #letterNames{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.035em}
-.envelope-pocket{position:absolute;inset:0;background:linear-gradient(150deg,var(--olive),var(--deep));clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
-.envelope-pocket:after{content:"";position:absolute;inset:0;background:linear-gradient(34deg,transparent 48.9%,#ffffff24 49.3%,transparent 50%),linear-gradient(-34deg,transparent 48.9%,#0003 49.3%,transparent 50%);clip-path:polygon(0 100%,50% 48%,100% 100%)}
-.envelope-flap{position:absolute;inset:0;background:linear-gradient(175deg,#ffffff25,transparent 60%),var(--olive);clip-path:polygon(0 0,100% 0,50% 58%);z-index:3;transform-origin:top;transition:transform .65s;backface-visibility:visible}
-.wax{position:absolute;z-index:4;left:50%;top:53%;transform:translate(-50%,-50%);width:clamp(58px,12vw,78px);aspect-ratio:1;border-radius:48% 52% 51% 49%;display:grid;place-items:center;color:#60451f;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(14px,3vw,21px);background:radial-gradient(circle at 31% 23%,#f4dfa3 0%,#d4ae62 37%,#b1863e 70%,#80602e 100%);border:3px solid #e4c77c;box-shadow:0 5px 10px #0005,inset 0 0 0 3px #a47a36,inset 0 0 0 5px #d4ae62;transition:opacity .25s,transform .25s}
+.envelope-pocket{position:absolute;inset:0;background:linear-gradient(150deg,color-mix(in srgb,var(--olive),white 7%),var(--deep));clip-path:polygon(0 48%,50% 82%,100% 48%,100% 100%,0 100%);z-index:2}
+.envelope-flap{position:absolute;inset:0;background:linear-gradient(175deg,#ffffff25,transparent 60%),var(--olive);clip-path:polygon(0 0,100% 0,50% 58%);z-index:4;transform-origin:top;transition:transform .65s ease;backface-visibility:visible}
+.envelope-seams{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.envelope-seams path{fill:none;stroke:#ffffff4d;stroke-width:.45;vector-effect:non-scaling-stroke}
+.wax{position:absolute;z-index:5;left:50%;top:53%;transform:translate(-50%,-50%);width:clamp(58px,12vw,78px);aspect-ratio:1;border-radius:48% 52% 51% 49%;display:grid;place-items:center;color:#60451f;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(14px,3vw,21px);background:radial-gradient(circle at 31% 23%,#f4dfa3 0%,#d4ae62 37%,#b1863e 70%,#80602e 100%);border:3px solid #e4c77c;box-shadow:0 5px 10px #0005,inset 0 0 0 3px #a47a36,inset 0 0 0 5px #d4ae62;transition:opacity .25s,transform .25s}
 .wax:after{content:"";position:absolute;inset:9px;border:1px solid #f2dda0;border-radius:inherit;opacity:.85;box-shadow:inset 0 0 0 3px #b38c45}
 .envelope:hover .wax{transform:translate(-50%,-50%) scale(1.06)}
 .opening.opening-active .wax{opacity:0}
 .opening-active .envelope-flap{z-index:0;transform:rotateX(180deg);opacity:1}
 .opening-active .envelope-letter{z-index:1;transform:translateY(-46%);box-shadow:0 14px 28px #30291f25}
+.opening-fading .envelope{opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none}
 .open-text,.text-button{border:0;background:transparent;color:var(--olive)}
 .open-text span{font-size:0!important;width:30px;height:1px;background:var(--line);margin:10px auto 0!important}
 .open-text span{display:block;margin-top:10px;font-size:1.3rem}
@@ -66,11 +69,9 @@ p{line-height:1.65}
 .dress-code .divider{margin-bottom:0}
 .dress-code h2{display:block;animation:dress-word-arrive 1.15s cubic-bezier(.2,.8,.25,1) both}
 @keyframes dress-word-arrive{0%{opacity:0;transform:translate(-44vw,-32px) rotate(-6deg)}70%{opacity:1;transform:translate(10px,7px) rotate(1.5deg)}100%{opacity:1;transform:translate(0,0) rotate(0)}}
-.section-separator{position:relative;width:54px;height:30px;margin:-5px auto;opacity:.88}
-.section-separator:before,.section-separator:after{content:"";position:absolute;top:7px;width:19px;height:10px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#d8c18a,#a58b52)}
-.section-separator:before{left:7px;transform:rotate(22deg)}
-.section-separator:after{right:7px;transform:rotate(202deg)}
-.section-separator span{position:absolute;left:26px;top:12px;width:3px;height:3px;border-radius:50%;background:#8d7544;box-shadow:0 0 0 3px #b69a5920}
+.section-separator{position:relative;width:24px;height:24px;margin:-3px auto;opacity:.76}
+.section-separator span{position:absolute;left:9px;top:9px;width:6px;height:6px;border-radius:50%;background:#9a7e48}
+.section-separator span:before{content:"";position:absolute;left:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#d7c18a;box-shadow:10px 0 0 -2px #b99d5f,-10px 0 0 -2px #b99d5f,0 10px 0 -2px #b99d5f,0 -10px 0 -2px #b99d5f}
 .space{height:65px}
 .form{text-align:left}
 .form label{display:block;font:600 .8rem Arial,sans-serif;margin-bottom:14px;letter-spacing:.02em}
