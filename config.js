@@ -1,7 +1,7 @@
 export const INVITACION = {
   nombre1: 'Clara', nombre2: 'Julián', iniciales: 'C & J',
   fecha: '2027-02-20T19:00:00', ciudad: 'Córdoba Capital',
-  salon: 'Estancia de los Olivos · lugar de muestra', direccion: 'Dirección por confirmar',
+  salon: 'Salón Jardines de Ámbar', direccion: 'Córdoba Capital, Argentina',
   maps: '', tema: 'vino', fotoPrincipal: '/fotos/portada.jpg', galeria: [
     'https://cdn.impultienda.ar/store-resources/e6178aa2-cf75-456d-8734-ec0e53e9abbb/1798480387750_pexels-jonathanborba-41822973.webp',
     'https://cdn.impultienda.ar/store-resources/e6178aa2-cf75-456d-8734-ec0e53e9abbb/1798480353981_pexels-jonathanborba-41782139.webp',
